@@ -2,9 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://balmoi0j1e0dv" path="res://arena/arena.tscn" id="1_d3un6"]
 [ext_resource type="PackedScene" uid="uid://dnp5xw4oy02wa" path="res://player/player.tscn" id="2_5sg27"]
+[ext_resource type="PackedScene" uid="uid://di8xjtkenv4xi" path="res://enemy/enemy.tscn" id="3_8xnxh"]
 
 [node name="Game" type="Node" unique_id=2089089966]
 
 [node name="Arena" parent="." unique_id=1706071160 instance=ExtResource("1_d3un6")]
 
 [node name="Player" parent="." unique_id=1980208381 instance=ExtResource("2_5sg27")]
+
+[node name="Enemy" parent="." unique_id=1920161781 instance=ExtResource("3_8xnxh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.339657, 0, 13.63776)

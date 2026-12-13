@@ -1,6 +1,10 @@
 class_name Player
 extends CharacterBody3D
 
+# Physics layers
+const LAYER_WORLD: int = 1 << 0
+const LAYER_HURTBOX: int = 1 << 2
+
 const MOUSE_SENSITIVITY: float = 0.002
 const MIN_CAMERA_PITCH: float = deg_to_rad(-85.0)
 const MAX_CAMERA_PITCH: float = deg_to_rad(85.0)
@@ -118,9 +122,11 @@ func _handle_attack(attack_input: bool) -> void:
 	if hit_result.is_empty():
 		return
 	
-	print(hit_result["position"])
+	var collider: Object = hit_result["collider"]
+	var hurtbox := collider as Hurtbox
 	
-	# TODO apply damage.
+	if hurtbox:
+		hurtbox.take_damage(equipped_gun.damage)
 
 
 ## Must be called from _physics_process() due to physics space query.
@@ -133,6 +139,8 @@ func _perform_hitscan(max_range: float) -> Dictionary:
 	var end: Vector3 = origin + direction * max_range
 	
 	var query := PhysicsRayQueryParameters3D.create(origin, end)
-	query.exclude = [self] # Prevent hitscan from hitting the Player.
+	query.collide_with_areas = true
+	query.collision_mask = LAYER_WORLD | LAYER_HURTBOX
+	query.exclude = [self]
 	
 	return space_state.intersect_ray(query)
