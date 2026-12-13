@@ -103,7 +103,6 @@ func _handle_movement(move_input: Vector2) -> void:
 	velocity.z = move_direction.z * MOVE_SPEED
 
 
-## Must be called from _physics_process() due to physics space query.
 func _handle_attack(attack_input: bool) -> void:
 	if not attack_input:
 		return
@@ -114,21 +113,26 @@ func _handle_attack(attack_input: bool) -> void:
 	if not equipped_gun.fire():
 		return
 	
-	# Perform hitscan.
+	var hit_result: Dictionary = _perform_hitscan(equipped_gun.max_range)
+	
+	if hit_result.is_empty():
+		return
+	
+	print(hit_result["position"])
+	
+	# TODO apply damage.
+
+
+## Must be called from _physics_process() due to physics space query.
+func _perform_hitscan(max_range: float) -> Dictionary:
 	var space_state := get_world_3d().direct_space_state
 	
+	# The ray points forward from the center of the camera to the max range.
 	var origin: Vector3 = camera.global_position
 	var direction: Vector3 = -camera.global_basis.z
-	var end: Vector3 = origin + direction * equipped_gun.max_range
+	var end: Vector3 = origin + direction * max_range
 	
 	var query := PhysicsRayQueryParameters3D.create(origin, end)
 	query.exclude = [self] # Prevent hitscan from hitting the Player.
 	
-	var result: Dictionary = space_state.intersect_ray(query)
-	
-	if result.is_empty():
-		return
-	
-	print(result["position"])
-	
-	# TODO apply damage.
+	return space_state.intersect_ray(query)
