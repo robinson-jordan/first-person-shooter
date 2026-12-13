@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://rufhr3liov55"]
 
+[ext_resource type="Script" uid="uid://cmb821byyp3wr" path="res://weapons/guns/gun.gd" id="1_ogpno"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_7ryy7"]
 size = Vector3(0.03, 0.02, 0.25)
 
@@ -79,7 +81,11 @@ _data = {
 &"fire": SubResource("Animation_ogpno")
 }
 
-[node name="Pistol" type="Node3D" unique_id=1554143427]
+[node name="Pistol" type="Node3D" unique_id=526026584 node_paths=PackedStringArray("animation_player", "grip_marker")]
+script = ExtResource("1_ogpno")
+animation_player = NodePath("AnimationPlayer")
+grip_marker = NodePath("GripMarker")
+metadata/_custom_type_script = "uid://cmb821byyp3wr"
 
 [node name="Model" type="Node3D" parent="." unique_id=1922793401]
 
@@ -107,6 +113,3 @@ libraries/ = SubResource("AnimationLibrary_kqiiw")
 
 [node name="GripMarker" type="Marker3D" parent="." unique_id=1947464650]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0.08)
-
-[node name="MuzzleMarker" type="Marker3D" parent="." unique_id=1607628865]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -0.13)

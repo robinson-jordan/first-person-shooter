@@ -8,8 +8,11 @@ const MAX_CAMERA_PITCH: float = deg_to_rad(85.0)
 const MOVE_SPEED: float = 5.0
 const JUMP_VELOCITY: float = 4.5
 
+@export var equipped_gun: Gun
+
 @onready var yaw_pivot: Node3D = $YawPivot
 @onready var pitch_pivot: Node3D = $YawPivot/PitchPivot
+@onready var camera: Camera3D = $YawPivot/PitchPivot/Camera3D
 
 
 static func mouse_captured() -> bool:
@@ -55,9 +58,12 @@ func _physics_process(delta: float) -> void:
 			"move_forward"
 	)
 	
+	var attack_input: bool = Input.is_action_just_pressed("attack")
+	
 	_handle_gravity(delta)
 	_handle_jump(jump_input)
 	_handle_movement(move_input)
+	_handle_attack(attack_input)
 	move_and_slide()
 
 
@@ -95,3 +101,34 @@ func _handle_movement(move_input: Vector2) -> void:
 	
 	velocity.x = move_direction.x * MOVE_SPEED
 	velocity.z = move_direction.z * MOVE_SPEED
+
+
+## Must be called from _physics_process() due to physics space query.
+func _handle_attack(attack_input: bool) -> void:
+	if not attack_input:
+		return
+	
+	if not equipped_gun:
+		return
+	
+	if not equipped_gun.fire():
+		return
+	
+	# Perform hitscan.
+	var space_state := get_world_3d().direct_space_state
+	
+	var origin: Vector3 = camera.global_position
+	var direction: Vector3 = -camera.global_basis.z
+	var end: Vector3 = origin + direction * equipped_gun.max_range
+	
+	var query := PhysicsRayQueryParameters3D.create(origin, end)
+	query.exclude = [self] # Prevent hitscan from hitting the Player.
+	
+	var result: Dictionary = space_state.intersect_ray(query)
+	
+	if result.is_empty():
+		return
+	
+	print(result["position"])
+	
+	# TODO apply damage.
