@@ -1,0 +1,96 @@
+class_name Player
+extends CharacterBody3D
+
+const MOUSE_SENSITIVITY: float = 0.002
+const MIN_CAMERA_PITCH: float = deg_to_rad(-85.0)
+const MAX_CAMERA_PITCH: float = deg_to_rad(85.0)
+
+const MOVE_SPEED: float = 5.0
+const JUMP_VELOCITY: float = 4.5
+
+@onready var yaw_pivot: Node3D = $YawPivot
+@onready var pitch_pivot: Node3D = $YawPivot/PitchPivot
+
+
+static func mouse_captured() -> bool:
+	return Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+
+
+static func capture_mouse() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+static func release_mouse() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func _ready() -> void:
+	capture_mouse()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not mouse_captured():
+		if event.is_action_pressed("attack"):
+			capture_mouse()
+		return
+	
+	if event.is_action_pressed("ui_cancel"):
+		release_mouse()
+		return
+	
+	var mouse_motion := event as InputEventMouseMotion
+	
+	if mouse_motion:
+		# screen_relative ensures mouse motion is unaffected by content scaling.
+		_handle_look(mouse_motion.screen_relative * MOUSE_SENSITIVITY)
+
+
+func _physics_process(delta: float) -> void:
+	_handle_gravity(delta)
+	_handle_jump()
+	_handle_movement()
+	move_and_slide()
+
+
+func _handle_look(look_delta: Vector2) -> void:
+	yaw_pivot.rotation.y = wrapf(yaw_pivot.rotation.y - look_delta.x, -PI, PI)
+	
+	pitch_pivot.rotation.x = clamp(
+			pitch_pivot.rotation.x - look_delta.y,
+			MIN_CAMERA_PITCH,
+			MAX_CAMERA_PITCH
+	)
+
+
+func _handle_gravity(delta: float) -> void:
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+
+func _handle_jump() -> void:
+	if Input.is_action_just_pressed("jump") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+
+
+func _handle_movement() -> void:
+	var input_direction: Vector2 = Input.get_vector(
+			"move_left",
+			"move_right",
+			"move_backward",
+			"move_forward"
+	)
+	
+	if input_direction.is_zero_approx():
+		velocity.x = 0.0
+		velocity.z = 0.0
+		return
+	
+	# Movement is relative to the camera's world-space yaw direction.
+	# CharacterBody3D rotation does not affect movement direction.
+	var move_direction: Vector3 = (
+			yaw_pivot.global_basis
+			* Vector3(input_direction.x, 0.0, -input_direction.y)
+	).normalized()
+	
+	velocity.x = move_direction.x * MOVE_SPEED
+	velocity.z = move_direction.z * MOVE_SPEED

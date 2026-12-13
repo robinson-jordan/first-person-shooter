@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dnp5xw4oy02wa"]
+
+[ext_resource type="Script" uid="uid://5ec83bba5eve" path="res://player/player.gd" id="1_oul6g"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_d3un6"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_kqu6x"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1980208381]
+script = ExtResource("1_oul6g")
+metadata/_custom_type_script = "uid://5ec83bba5eve"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=987469497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_d3un6")
+
+[node name="YawPivot" type="Node3D" parent="." unique_id=208607733]
+physics_interpolation_mode = 2
+
+[node name="DebugMesh" type="MeshInstance3D" parent="YawPivot" unique_id=1205629024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_kqu6x")
+
+[node name="PitchPivot" type="Node3D" parent="YawPivot" unique_id=986049508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="YawPivot/PitchPivot" unique_id=364675901]
+current = true
