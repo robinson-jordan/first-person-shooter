@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cw81toit4nldk"]
+
+[ext_resource type="PackedScene" uid="uid://balmoi0j1e0dv" path="res://arena/arena.tscn" id="1_d3un6"]
+
+[node name="Game" type="Node" unique_id=2089089966]
+
+[node name="Arena" parent="." unique_id=1706071160 instance=ExtResource("1_d3un6")]
