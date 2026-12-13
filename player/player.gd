@@ -46,9 +46,18 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	var jump_input: bool = Input.is_action_just_pressed("jump")
+	
+	var move_input: Vector2 = Input.get_vector(
+			"move_left",
+			"move_right",
+			"move_backward",
+			"move_forward"
+	)
+	
 	_handle_gravity(delta)
-	_handle_jump()
-	_handle_movement()
+	_handle_jump(jump_input)
+	_handle_movement(move_input)
 	move_and_slide()
 
 
@@ -67,20 +76,13 @@ func _handle_gravity(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 
-func _handle_jump() -> void:
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+func _handle_jump(jump_input: bool) -> void:
+	if jump_input and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
 
-func _handle_movement() -> void:
-	var input_direction: Vector2 = Input.get_vector(
-			"move_left",
-			"move_right",
-			"move_backward",
-			"move_forward"
-	)
-	
-	if input_direction.is_zero_approx():
+func _handle_movement(move_input: Vector2) -> void:
+	if move_input.is_zero_approx():
 		velocity.x = 0.0
 		velocity.z = 0.0
 		return
@@ -88,8 +90,7 @@ func _handle_movement() -> void:
 	# Movement is relative to the camera's world-space yaw direction.
 	# CharacterBody3D rotation does not affect movement direction.
 	var move_direction: Vector3 = (
-			yaw_pivot.global_basis
-			* Vector3(input_direction.x, 0.0, -input_direction.y)
+			yaw_pivot.global_basis * Vector3(move_input.x, 0.0, -move_input.y)
 	).normalized()
 	
 	velocity.x = move_direction.x * MOVE_SPEED
