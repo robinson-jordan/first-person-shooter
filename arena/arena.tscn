@@ -28,6 +28,7 @@ transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545
 shadow_enabled = true
 
 [node name="ground" type="StaticBody3D" parent="." unique_id=441763090]
+collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ground" unique_id=2025488204]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
