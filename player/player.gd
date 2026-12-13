@@ -1,6 +1,8 @@
 class_name Player
 extends CharacterBody3D
 
+signal died
+
 # Physics layers
 const LAYER_WORLD: int = 1 << 0
 const LAYER_HURTBOX: int = 1 << 2
@@ -17,6 +19,7 @@ const JUMP_VELOCITY: float = 4.5
 @onready var yaw_pivot: Node3D = $YawPivot
 @onready var pitch_pivot: Node3D = $YawPivot/PitchPivot
 @onready var camera: Camera3D = $YawPivot/PitchPivot/Camera3D
+@onready var hurtbox: Hurtbox = $Hurtbox
 
 
 static func mouse_captured() -> bool:
@@ -32,6 +35,9 @@ static func release_mouse() -> void:
 
 
 func _ready() -> void:
+	# Emit died when health depleted.
+	hurtbox.health_depleted.connect(died.emit)
+	
 	capture_mouse()
 
 
@@ -123,10 +129,10 @@ func _handle_attack(attack_input: bool) -> void:
 		return
 	
 	var collider: Object = hit_result["collider"]
-	var hurtbox := collider as Hurtbox
+	var hit_hurtbox := collider as Hurtbox
 	
-	if hurtbox:
-		hurtbox.take_damage(equipped_gun.damage)
+	if hit_hurtbox:
+		hit_hurtbox.take_damage(equipped_gun.damage)
 
 
 ## Must be called from _physics_process() due to physics space query.
@@ -141,6 +147,6 @@ func _perform_hitscan(max_range: float) -> Dictionary:
 	var query := PhysicsRayQueryParameters3D.create(origin, end)
 	query.collide_with_areas = true
 	query.collision_mask = LAYER_WORLD | LAYER_HURTBOX
-	query.exclude = [self]
+	query.exclude = [hurtbox]
 	
 	return space_state.intersect_ray(query)
