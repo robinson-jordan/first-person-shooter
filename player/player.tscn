@@ -8,8 +8,6 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8xnxh"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_kqu6x"]
-
 [node name="Player" type="CharacterBody3D" unique_id=1980208381 node_paths=PackedStringArray("equipped_gun")]
 collision_layer = 2
 collision_mask = 3
@@ -25,6 +23,7 @@ shape = SubResource("CapsuleShape3D_d3un6")
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("2_g1dw6")
+max_health = 5
 metadata/_custom_type_script = "uid://bhctliiemsp04"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=2054043923]
@@ -33,11 +32,6 @@ shape = SubResource("CapsuleShape3D_8xnxh")
 
 [node name="YawPivot" type="Node3D" parent="." unique_id=208607733]
 physics_interpolation_mode = 2
-
-[node name="DebugMesh" type="MeshInstance3D" parent="YawPivot" unique_id=1205629024]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-visible = false
-mesh = SubResource("CapsuleMesh_kqu6x")
 
 [node name="PitchPivot" type="Node3D" parent="YawPivot" unique_id=986049508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)

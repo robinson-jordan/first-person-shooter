@@ -81,10 +81,11 @@ _data = {
 &"fire": SubResource("Animation_ogpno")
 }
 
-[node name="Pistol" type="Node3D" unique_id=526026584 node_paths=PackedStringArray("animation_player", "grip_marker")]
+[node name="Pistol" type="Node3D" unique_id=526026584 node_paths=PackedStringArray("grip_marker", "animation_player")]
 script = ExtResource("1_ogpno")
-animation_player = NodePath("AnimationPlayer")
+damage = 1
 grip_marker = NodePath("GripMarker")
+animation_player = NodePath("AnimationPlayer")
 metadata/_custom_type_script = "uid://cmb821byyp3wr"
 
 [node name="Model" type="Node3D" parent="." unique_id=1922793401]

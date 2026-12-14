@@ -1,15 +1,11 @@
 class_name Gun
 extends Node3D
 
-const FIRE_ANIMATION: StringName = &"fire"
-
-@export_group("Gun Data")
 @export var damage: int = 10
 @export var max_range: float = 1000.0
-
-@export_group("Model Data")
-@export var animation_player: AnimationPlayer
+@export var full_auto: bool = false
 @export var grip_marker: Marker3D
+@export var animation_player: AnimationPlayer
 
 
 func fire() -> bool:
@@ -20,5 +16,5 @@ func fire() -> bool:
 		# Only fire when the gun is ready.
 		return false
 	
-	animation_player.play(FIRE_ANIMATION)
+	animation_player.play(&"fire")
 	return true

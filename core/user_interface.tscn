@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dfxp1v6x2ygmc"]
+
+[ext_resource type="PackedScene" uid="uid://dfsln5nmsdfkg" path="res://ui/hud/hud.tscn" id="1_f3yv5"]
+[ext_resource type="Script" uid="uid://capn2islirpwp" path="res://core/user_interface.gd" id="1_qt1h8"]
+[ext_resource type="PackedScene" uid="uid://bckseba2xb6pk" path="res://ui/game_over/game_over_screen.tscn" id="3_jhurp"]
+
+[node name="UserInterface" type="CanvasLayer" unique_id=2099376963]
+process_mode = 3
+script = ExtResource("1_qt1h8")
+metadata/_custom_type_script = "uid://capn2islirpwp"
+
+[node name="HUD" parent="." unique_id=831365024 instance=ExtResource("1_f3yv5")]
+
+[node name="GameOverScreen" parent="." unique_id=639421596 instance=ExtResource("3_jhurp")]
+visible = false

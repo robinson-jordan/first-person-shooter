@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cv6n2hpyym5ai"]
+
+[ext_resource type="Script" uid="uid://ixfloje0r8ha" path="res://core/main.gd" id="1_3gdo0"]
+[ext_resource type="PackedScene" uid="uid://dfxp1v6x2ygmc" path="res://core/user_interface.tscn" id="1_r77kf"]
+
+[node name="Main" type="Node" unique_id=126192837]
+process_mode = 3
+script = ExtResource("1_3gdo0")
+
+[node name="UserInterface" parent="." unique_id=128055479 instance=ExtResource("1_r77kf")]

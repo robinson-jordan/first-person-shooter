@@ -3,9 +3,8 @@ extends CharacterBody3D
 
 signal died
 
-# Physics layers
-const LAYER_WORLD: int = 1 << 0
-const LAYER_HURTBOX: int = 1 << 2
+const WORLD_PHYSICS_LAYER: int = 1 << 0 # Layer 1
+const HURTBOX_PHYSICS_LAYER: int = 1 << 2 # Layer 3
 
 const MOUSE_SENSITIVITY: float = 0.002
 const MIN_CAMERA_PITCH: float = deg_to_rad(-85.0)
@@ -22,35 +21,12 @@ const JUMP_VELOCITY: float = 4.5
 @onready var hurtbox: Hurtbox = $Hurtbox
 
 
-static func mouse_captured() -> bool:
-	return Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
-
-
-static func capture_mouse() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-
-
-static func release_mouse() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-
-
 func _ready() -> void:
 	# Emit died when health depleted.
 	hurtbox.health_depleted.connect(died.emit)
-	
-	capture_mouse()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not mouse_captured():
-		if event.is_action_pressed("attack"):
-			capture_mouse()
-		return
-	
-	if event.is_action_pressed("ui_cancel"):
-		release_mouse()
-		return
-	
 	var mouse_motion := event as InputEventMouseMotion
 	
 	if mouse_motion:
@@ -60,6 +36,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	var jump_input: bool = Input.is_action_just_pressed("jump")
+	var attack_input: bool = Input.is_action_just_pressed("attack")
+	
+	if equipped_gun and equipped_gun.full_auto:
+		attack_input = Input.is_action_pressed("attack")
 	
 	var move_input: Vector2 = Input.get_vector(
 			"move_left",
@@ -67,8 +47,6 @@ func _physics_process(delta: float) -> void:
 			"move_backward",
 			"move_forward"
 	)
-	
-	var attack_input: bool = Input.is_action_just_pressed("attack")
 	
 	_handle_gravity(delta)
 	_handle_jump(jump_input)
@@ -117,10 +95,8 @@ func _handle_attack(attack_input: bool) -> void:
 	if not attack_input:
 		return
 	
-	if not equipped_gun:
-		return
-	
-	if not equipped_gun.fire():
+	# Fire gun if one is equipped.
+	if not equipped_gun or not equipped_gun.fire():
 		return
 	
 	var hit_result: Dictionary = _perform_hitscan(equipped_gun.max_range)
@@ -146,7 +122,7 @@ func _perform_hitscan(max_range: float) -> Dictionary:
 	
 	var query := PhysicsRayQueryParameters3D.create(origin, end)
 	query.collide_with_areas = true
-	query.collision_mask = LAYER_WORLD | LAYER_HURTBOX
+	query.collision_mask = WORLD_PHYSICS_LAYER | HURTBOX_PHYSICS_LAYER
 	query.exclude = [hurtbox]
 	
 	return space_state.intersect_ray(query)

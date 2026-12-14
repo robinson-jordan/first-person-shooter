@@ -26,6 +26,7 @@ shape = SubResource("CapsuleShape3D_scxef")
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_2mvqj")
+max_health = 3
 metadata/_custom_type_script = "uid://bhctliiemsp04"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=261150361]

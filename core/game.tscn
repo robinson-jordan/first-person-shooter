@@ -1,35 +1,50 @@
 [gd_scene format=3 uid="uid://cw81toit4nldk"]
 
+[ext_resource type="Script" uid="uid://blv5e04jroiv8" path="res://core/game.gd" id="1_a04qp"]
 [ext_resource type="PackedScene" uid="uid://balmoi0j1e0dv" path="res://arena/arena.tscn" id="1_d3un6"]
 [ext_resource type="PackedScene" uid="uid://dnp5xw4oy02wa" path="res://player/player.tscn" id="2_5sg27"]
 [ext_resource type="PackedScene" uid="uid://di8xjtkenv4xi" path="res://enemy/enemy.tscn" id="3_8xnxh"]
 
-[node name="Game" type="Node" unique_id=2089089966]
+[node name="Game" type="Node" unique_id=1558799031 node_paths=PackedStringArray("player")]
+process_mode = 1
+script = ExtResource("1_a04qp")
+player = NodePath("Player")
+metadata/_custom_type_script = "uid://blv5e04jroiv8"
 
 [node name="Arena" parent="." unique_id=1706071160 instance=ExtResource("1_d3un6")]
 
-[node name="Player" parent="." unique_id=1980208381 instance=ExtResource("2_5sg27")]
+[node name="Enemies" type="Node" parent="." unique_id=891635328]
 
-[node name="Enemy" parent="." unique_id=1920161781 instance=ExtResource("3_8xnxh")]
+[node name="Enemy" parent="Enemies" unique_id=1920161781 node_paths=PackedStringArray("target") instance=ExtResource("3_8xnxh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.339657, 0, 13.63776)
+target = NodePath("../../Player")
 
-[node name="Enemy2" parent="." unique_id=434064109 instance=ExtResource("3_8xnxh")]
+[node name="Enemy2" parent="Enemies" unique_id=434064109 node_paths=PackedStringArray("target") instance=ExtResource("3_8xnxh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.80933, 0, 13.609718)
+target = NodePath("../../Player")
 
-[node name="Enemy3" parent="." unique_id=1115539397 instance=ExtResource("3_8xnxh")]
+[node name="Enemy3" parent="Enemies" unique_id=1115539397 node_paths=PackedStringArray("target") instance=ExtResource("3_8xnxh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45648003, -1.9073486e-06, -13.7397175)
+target = NodePath("../../Player")
 
-[node name="Enemy4" parent="." unique_id=75367531 instance=ExtResource("3_8xnxh")]
+[node name="Enemy4" parent="Enemies" unique_id=75367531 node_paths=PackedStringArray("target") instance=ExtResource("3_8xnxh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.06298, 0, -4.38822)
+target = NodePath("../../Player")
 
-[node name="Enemy5" parent="." unique_id=702961272 instance=ExtResource("3_8xnxh")]
+[node name="Enemy5" parent="Enemies" unique_id=702961272 node_paths=PackedStringArray("target") instance=ExtResource("3_8xnxh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.357622, 0, 18.070292)
+target = NodePath("../../Player")
 
-[node name="Enemy6" parent="." unique_id=1155561065 instance=ExtResource("3_8xnxh")]
+[node name="Enemy6" parent="Enemies" unique_id=1155561065 node_paths=PackedStringArray("target") instance=ExtResource("3_8xnxh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.626133, 3.8146973e-06, -4.0334253)
+target = NodePath("../../Player")
 
-[node name="Enemy7" parent="." unique_id=1188903000 instance=ExtResource("3_8xnxh")]
+[node name="Enemy7" parent="Enemies" unique_id=1188903000 node_paths=PackedStringArray("target") instance=ExtResource("3_8xnxh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.844223, 0, -14.166524)
+target = NodePath("../../Player")
 
-[node name="Enemy8" parent="." unique_id=423828139 instance=ExtResource("3_8xnxh")]
+[node name="Enemy8" parent="Enemies" unique_id=423828139 node_paths=PackedStringArray("target") instance=ExtResource("3_8xnxh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.821171, 0, -14.966958)
+target = NodePath("../../Player")
+
+[node name="Player" parent="." unique_id=1980208381 instance=ExtResource("2_5sg27")]
