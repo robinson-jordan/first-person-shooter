@@ -1,20 +1,21 @@
 class_name Hurtbox
 extends Area3D
 
+signal health_changed(health: int, max_health: int)
 signal health_depleted
 
 @export var max_health: int = 100
 
-@onready var _health: int = max_health
+@onready var health: int = max_health
 
 
 func take_damage(damage: int) -> void:
-	if _health <= 0:
+	if health <= 0:
 		return
 	
-	_health = max(0, _health - damage)
+	health = max(0, health - damage)
 	
-	if _health == 0:
+	health_changed.emit(health, max_health)
+	
+	if health == 0:
 		health_depleted.emit()
-	
-	print(_health)

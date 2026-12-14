@@ -18,7 +18,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	_cooldown_remaining = max(_cooldown_remaining - delta, 0.0)
+	_cooldown_remaining = maxf(_cooldown_remaining - delta, 0.0)
 	
 	if not target:
 		return
@@ -38,7 +38,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = 0.0
 		velocity.z = 0.0
 		
-		if is_zero_approx(_cooldown_remaining):
+		if _cooldown_remaining == 0.0:
 			target.hurtbox.take_damage(ATTACK_DAMAGE)
 			_cooldown_remaining = ATTACK_COOLDOWN
 	

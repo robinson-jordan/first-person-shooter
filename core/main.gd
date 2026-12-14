@@ -30,7 +30,7 @@ func _start_game() -> void:
 	_game = GAME_SCENE.instantiate()
 	add_child(_game)
 	
-	_user_interface.connect_player_signals(_game.player)
+	_user_interface.connect_player(_game.player)
 	_game.game_over.connect(_on_game_over)
 
 
