@@ -2,6 +2,7 @@ class_name Player
 extends CharacterBody3D
 
 signal died
+signal enemy_hit
 
 const WORLD_PHYSICS_LAYER: int = 1 << 0 # Layer 1
 const HURTBOX_PHYSICS_LAYER: int = 1 << 2 # Layer 3
@@ -104,11 +105,12 @@ func _handle_attack(attack_input: bool) -> void:
 	if hit_result.is_empty():
 		return
 	
-	var collider: Object = hit_result["collider"]
-	var hit_hurtbox := collider as Hurtbox
+	var hit_collider: Object = hit_result["collider"]
+	var hit_hurtbox := hit_collider as Hurtbox
 	
 	if hit_hurtbox:
 		hit_hurtbox.take_damage(equipped_gun.damage)
+		enemy_hit.emit()
 
 
 ## Must be called from _physics_process() due to physics space query.

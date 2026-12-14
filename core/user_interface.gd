@@ -3,11 +3,16 @@ extends CanvasLayer
 
 signal restart_requested
 
+@onready var hud: HUD = $HUD
 @onready var game_over_screen: GameOverScreen = $GameOverScreen
 
 
 func _ready() -> void:
 	game_over_screen.restart_requested.connect(restart_requested.emit)
+
+
+func connect_player_signals(player: Player) -> void:
+	player.enemy_hit.connect(hud._on_enemy_hit)
 
 
 func show_game_over() -> void:

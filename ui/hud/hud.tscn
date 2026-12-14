@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://dfsln5nmsdfkg"]
 
-[node name="HUD" type="Control" unique_id=831365024]
-process_mode = 1
+[ext_resource type="Script" uid="uid://darrp2iw650e1" path="res://ui/hud/hud.gd" id="1_xmswo"]
+
+[node name="HUD" type="Control" unique_id=1258973470]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -9,6 +10,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("1_xmswo")
+metadata/_custom_type_script = "uid://darrp2iw650e1"
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=326228368]
 layout_mode = 1
@@ -22,3 +25,9 @@ grow_vertical = 2
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "+"
+
+[node name="HitMarker" type="Label" parent="CenterContainer" unique_id=56759000]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "X"

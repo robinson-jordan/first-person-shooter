@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://bckseba2xb6pk" path="res://ui/game_over/game_over_screen.tscn" id="3_jhurp"]
 
 [node name="UserInterface" type="CanvasLayer" unique_id=2099376963]
-process_mode = 3
 script = ExtResource("1_qt1h8")
 metadata/_custom_type_script = "uid://capn2islirpwp"
 
