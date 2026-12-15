@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://bvruqb64jcpt7"]
+
+[node name="SpawnMarker" type="Marker3D" unique_id=1276806189 groups=["spawn_markers"]]

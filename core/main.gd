@@ -26,6 +26,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _start_game() -> void:
 	if _game:
 		_game.queue_free()
+		await _game.tree_exited
 	
 	_game = GAME_SCENE.instantiate()
 	add_child(_game)
