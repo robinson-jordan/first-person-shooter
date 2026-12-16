@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://balmoi0j1e0dv"]
 
-[ext_resource type="PackedScene" uid="uid://bvruqb64jcpt7" path="res://enemy_spawn/spawn_marker.tscn" id="1_dkqtx"]
+[ext_resource type="PackedScene" uid="uid://dv3ye2q4avott" path="res://assets/terrain/terrain.blend" id="1_dkqtx"]
+[ext_resource type="PackedScene" uid="uid://bvruqb64jcpt7" path="res://enemy_spawn/spawn_marker.tscn" id="1_u13ga"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_470wj"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0, 0, 0, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0, 0, 0, 1)
 
 [sub_resource type="Sky" id="Sky_dkqtx"]
 sky_material = SubResource("ProceduralSkyMaterial_470wj")
@@ -12,13 +15,16 @@ sky_material = SubResource("ProceduralSkyMaterial_470wj")
 [sub_resource type="Environment" id="Environment_u13ga"]
 background_mode = 2
 sky = SubResource("Sky_dkqtx")
+ambient_light_source = 2
+ambient_light_color = Color(0.109756075, 0.14096367, 0.25829723, 1)
+ambient_light_energy = 0.3
 glow_enabled = true
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_470wj"]
-size = Vector3(50, 1, 50)
-
-[sub_resource type="BoxMesh" id="BoxMesh_dkqtx"]
-size = Vector3(50, 1, 50)
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.5176471, 0.5529412, 0.60784316, 1)
+fog_light_energy = 0.3
+fog_density = 1.0
+fog_depth_end = 80.0
 
 [node name="Arena" type="Node" unique_id=1706071160]
 
@@ -27,65 +33,34 @@ environment = SubResource("Environment_u13ga")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=207069879]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_color = Color(0.82226175, 0.87587845, 1, 1)
+light_energy = 0.1
 shadow_enabled = true
-
-[node name="ground" type="StaticBody3D" parent="." unique_id=441763090]
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ground" unique_id=2025488204]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-shape = SubResource("BoxShape3D_470wj")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ground" unique_id=1571510117]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-mesh = SubResource("BoxMesh_dkqtx")
 
 [node name="SpawnMarkers" type="Node" parent="." unique_id=1636230474]
 
-[node name="SpawnMarker" parent="SpawnMarkers" unique_id=1276806189 instance=ExtResource("1_dkqtx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.145695, 0, -18.945713)
+[node name="SpawnMarker" parent="SpawnMarkers" unique_id=1276806189 instance=ExtResource("1_u13ga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2449512, 40.08156)
 
-[node name="SpawnMarker2" parent="SpawnMarkers" unique_id=759492019 instance=ExtResource("1_dkqtx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.01392, 0, -8.094528)
+[node name="SpawnMarker2" parent="SpawnMarkers" unique_id=1490534077 instance=ExtResource("1_u13ga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 3.1183279, 40.08156)
 
-[node name="SpawnMarker3" parent="SpawnMarkers" unique_id=1746417390 instance=ExtResource("1_dkqtx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.814028, 0, -18.35604)
+[node name="SpawnMarker3" parent="SpawnMarkers" unique_id=649753496 instance=ExtResource("1_u13ga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 4.549575, 0.08155823)
 
-[node name="SpawnMarker4" parent="SpawnMarkers" unique_id=1250220724 instance=ExtResource("1_dkqtx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3421955, 0, -7.53615)
+[node name="SpawnMarker4" parent="SpawnMarkers" unique_id=750943232 instance=ExtResource("1_u13ga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 3.2482653, -39.91844)
 
-[node name="SpawnMarker5" parent="SpawnMarkers" unique_id=1479634092 instance=ExtResource("1_dkqtx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.145695, 0, 6.5571632)
+[node name="SpawnMarker5" parent="SpawnMarkers" unique_id=1465181018 instance=ExtResource("1_u13ga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9385366, -39.91844)
 
-[node name="SpawnMarker6" parent="SpawnMarkers" unique_id=652652791 instance=ExtResource("1_dkqtx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.01392, 0, 17.408348)
+[node name="SpawnMarker6" parent="SpawnMarkers" unique_id=2120223591 instance=ExtResource("1_u13ga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 4.4981737, -39.91844)
 
-[node name="SpawnMarker7" parent="SpawnMarkers" unique_id=1031246002 instance=ExtResource("1_dkqtx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.814028, 0, 7.146837)
+[node name="SpawnMarker7" parent="SpawnMarkers" unique_id=1929272321 instance=ExtResource("1_u13ga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 3.8037014, 0.08155823)
 
-[node name="SpawnMarker8" parent="SpawnMarkers" unique_id=1562441519 instance=ExtResource("1_dkqtx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3421955, 0, 17.966726)
+[node name="SpawnMarker8" parent="SpawnMarkers" unique_id=2085624117 instance=ExtResource("1_u13ga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 3.292076, 39.08156)
 
-[node name="SpawnMarker9" parent="SpawnMarkers" unique_id=2117223202 instance=ExtResource("1_dkqtx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7163506, 0, -18.945713)
-
-[node name="SpawnMarker10" parent="SpawnMarkers" unique_id=256822244 instance=ExtResource("1_dkqtx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8481255, 0, -8.094528)
-
-[node name="SpawnMarker11" parent="SpawnMarkers" unique_id=147798872 instance=ExtResource("1_dkqtx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.048018, 0, -18.35604)
-
-[node name="SpawnMarker12" parent="SpawnMarkers" unique_id=1724052387 instance=ExtResource("1_dkqtx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.51985, 0, -7.53615)
-
-[node name="SpawnMarker13" parent="SpawnMarkers" unique_id=744033616 instance=ExtResource("1_dkqtx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7163506, 0, 6.5571632)
-
-[node name="SpawnMarker14" parent="SpawnMarkers" unique_id=1332046128 instance=ExtResource("1_dkqtx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8481255, 0, 17.408348)
-
-[node name="SpawnMarker15" parent="SpawnMarkers" unique_id=1136708312 instance=ExtResource("1_dkqtx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.048018, 0, 7.146837)
-
-[node name="SpawnMarker16" parent="SpawnMarkers" unique_id=2006261022 instance=ExtResource("1_dkqtx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.51985, 0, 17.966726)
+[node name="terrain" parent="." unique_id=388694141 instance=ExtResource("1_dkqtx")]

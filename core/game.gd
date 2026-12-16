@@ -29,11 +29,12 @@ func _get_spawn_markers() -> void:
 		)
 		
 		_spawn_markers.append(node)
-	
-	assert(not _spawn_markers.is_empty(), "No spawn markers found.")
 
 
 func _spawn_enemy() -> void:
+	if _spawn_markers.is_empty():
+		return
+	
 	var enemy: Enemy = ENEMY_SCENE.instantiate()
 	_enemy_container.add_child(enemy)
 	
