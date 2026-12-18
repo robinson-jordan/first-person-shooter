@@ -11,10 +11,17 @@ const ATTACK_DAMAGE: int = 1
 var _cooldown_remaining: float = 0.0
 
 @onready var hurtbox: Hurtbox = $Hurtbox
+@onready var zombie_model: Node3D = $zombie
+@onready var animation_player: AnimationPlayer = $zombie/AnimationPlayer
 
 
 func _ready() -> void:
 	hurtbox.health_depleted.connect(_on_health_depleted)
+	animation_player.play("walk")
+	animation_player.seek(
+		randf_range(0.0, animation_player.current_animation_length),
+		true
+	)
 
 
 func _physics_process(delta: float) -> void:
@@ -31,6 +38,8 @@ func _physics_process(delta: float) -> void:
 	
 	var distance: float = offset.length()
 	var direction: Vector3 = offset.normalized()
+	
+	zombie_model.rotation.y = atan2(offset.x, offset.z)
 	
 	if distance > ATTACK_RANGE:
 		# Chase

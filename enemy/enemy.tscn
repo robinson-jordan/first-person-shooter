@@ -2,15 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bhctliiemsp04" path="res://hurtbox/hurtbox.gd" id="1_2mvqj"]
 [ext_resource type="Script" uid="uid://cbydflelg00kp" path="res://enemy/enemy.gd" id="1_ofsxj"]
+[ext_resource type="PackedScene" uid="uid://cjfr4j0eaax2e" path="res://assets/zombie/zombie.blend" id="3_ppra6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_scxef"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2mvqj"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_scxef"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2mvqj"]
-albedo_color = Color(1, 0, 0, 1)
 
 [node name="Enemy" type="CharacterBody3D" unique_id=434064109]
 collision_layer = 2
@@ -33,7 +29,4 @@ metadata/_custom_type_script = "uid://bhctliiemsp04"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_2mvqj")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=16378990]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("CapsuleMesh_scxef")
-surface_material_override/0 = SubResource("StandardMaterial3D_2mvqj")
+[node name="zombie" parent="." unique_id=584279158 instance=ExtResource("3_ppra6")]

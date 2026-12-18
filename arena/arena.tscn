@@ -17,14 +17,17 @@ background_mode = 2
 sky = SubResource("Sky_dkqtx")
 ambient_light_source = 2
 ambient_light_color = Color(0.109756075, 0.14096367, 0.25829723, 1)
-ambient_light_energy = 0.3
+ambient_light_energy = 3.0
 glow_enabled = true
-fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.5176471, 0.5529412, 0.60784316, 1)
-fog_light_energy = 0.3
+fog_light_energy = 0.2
 fog_density = 1.0
-fog_depth_end = 80.0
+fog_depth_end = 50.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.02
+volumetric_fog_emission = Color(0.6133905, 0.6133902, 0.61339027, 1)
+volumetric_fog_emission_energy = 0.2
 
 [node name="Arena" type="Node" unique_id=1706071160]
 
@@ -32,8 +35,8 @@ fog_depth_end = 80.0
 environment = SubResource("Environment_u13ga")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=207069879]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
-light_color = Color(0.82226175, 0.87587845, 1, 1)
+transform = Transform3D(-0.8320988, -0.122773744, 0.540868, 0.30651537, -0.9145329, 0.26396555, 0.46223348, 0.38542974, 0.7986137, 0, 0, 0)
+light_color = Color(0.39714262, 0.44432366, 0.6127642, 1)
 light_energy = 0.1
 shadow_enabled = true
 
